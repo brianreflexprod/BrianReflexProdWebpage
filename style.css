@@ -152,7 +152,9 @@ nav {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, 1fr); /* Cuadrícula 2x2 */
+    max-width: 1100px;
+    margin: 0 auto;
     gap: 2.5rem;
 }
 
@@ -421,7 +423,7 @@ footer {
     .hero p { font-size: 1rem; }
     
     .portfolio { padding-top: 4rem; padding-bottom: 4rem; }
-    .grid { gap: 1.5rem; } /* Grid se ajusta automáticamente por el auto-fit */
+    .grid { gap: 1.5rem; grid-template-columns: 1fr; } /* Una columna en móvil */
 }
 
 @media (max-width: 480px) {
@@ -472,6 +474,13 @@ footer {
     width: 90%;
     max-width: 1000px;
     aspect-ratio: 16 / 9;
+}
+
+/* Vertical (9:16) videos, e.g. short-form reels */
+.modal-content.vertical {
+    width: auto;
+    height: min(85vh, calc(90vw * 16 / 9));
+    aspect-ratio: 9 / 16;
 }
 
 .modal-content iframe {
